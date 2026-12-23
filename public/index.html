@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiraLingo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>MiraLingo</h1>
+    <p>Твой личный словарь иностранных слов</p>
+
+    <div>
+        <h2>Регистрация</h2>
+        <input id="regUsername" placeholder="Имя пользователя">
+        <input id="regEmail" type="email" placeholder="Email">
+        <input id="regPassword" type="password" placeholder="Пароль">
+        <button onclick="register()">Зарегистрироваться</button>
+    </div>
+
+    <div>
+        <h2>Вход</h2>
+        <input id="loginEmail" type="email" placeholder="Email">
+        <input id="loginPassword" type="password" placeholder="Пароль">
+        <button onclick="login()">Войти</button>
+    </div>
+
+    <p id="message"></p>
+
+    <div>
+        <h2>Мой словарь</h2>
+        <input id="searchWord" placeholder="Поиск слова..." oninput="searchWords()">
+
+        <select id="sortWords" onchange="sortWordList()">
+            <option value="asc">А–Я</option>
+            <option value="desc">Я–А</option>
+        </select>
+
+        <ul id="wordList"></ul>
+    </div>
+
+    <div>
+        <h2>Добавить слово</h2>
+
+        <input id="newWord" placeholder="Новое слово">
+
+        <select id="wordLanguage">
+            <option value="1">Английский</option>
+            <option value="2">Немецкий</option>
+            <option value="3">Русский</option>
+        </select>
+
+        <select id="wordCategory">
+            <option value="1">Еда</option>
+            <option value="2">Путешествия</option>
+            <option value="3">Учёба</option>
+        </select>
+
+        <button onclick="addWord()">Добавить</button>
+    </div>
+
+    <div>
+        <h2>Premium-подписка</h2>
+
+        <h3>На 30 дней — 199 ₽</h3>
+        <button onclick="addPlanToCart(1)">Добавить в корзину</button>
+
+        <h3>На 90 дней — 499 ₽</h3>
+        <button onclick="addPlanToCart(2)">Добавить в корзину</button>
+    </div>
+
+    <div>
+        <h2>Корзина покупок</h2>
+        <ul id="cartList"></ul>
+        <p id="cartTotal">Итого: 0 ₽</p>
+        <button onclick="checkout()">Оформить заказ</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
