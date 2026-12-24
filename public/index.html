@@ -8,75 +8,155 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header class="main-header">
+        <h1>MiraLingo</h1>
+        <p>Твой личный словарь иностранных слов</p>
+    </header>
+    <main class="container">
+        <section class="auth-grid">
+            <div class="card">
+                <h2>Регистрация</h2>
+                <input id="regUsername" placeholder="Имя пользователя">
+                <input id="regEmail" type="email" placeholder="Email">
+                <input id="regPassword" type="password" placeholder="Пароль">
+                <button type="button" onclick="register()">Зарегистрироваться</button>
+            </div>
+            <div class="card">
+                <h2>Вход</h2>
+                <input id="loginEmail" type="email" placeholder="Email">
+                <input id="loginPassword" type="password" placeholder="Пароль">
+                <button type="button" onclick="login()">Войти</button>
+                <button type="button" class="secondary" onclick="logout()">Выйти из аккаунта</button>
+            </div>
+        </section>
+        <p id="message" class="message"></p>
+        <section class="card" id="profile">
+            <h2>Мой профиль</h2>
 
-    <h1>MiraLingo</h1>
-    <p>Твой личный словарь иностранных слов</p>
+            <div class="profile-info">
+                <p>Имя: <span id="profileUsername">Не авторизован</span></p>
+                <p>Роль: <span id="profileRole">—</span></p>
+                <p>Подписка: <span id="profileSubscription">Не активна</span></p>
+            </div>
+        </section>
+        <section class="card">
+            <h2>Мой словарь</h2>
 
-    <div>
-        <h2>Регистрация</h2>
-        <input id="regUsername" placeholder="Имя пользователя">
-        <input id="regEmail" type="email" placeholder="Email">
-        <input id="regPassword" type="password" placeholder="Пароль">
-        <button onclick="register()">Зарегистрироваться</button>
-    </div>
+            <input
+                id="searchWord"
+                placeholder="Поиск слова..."
+                oninput="searchWords()"
+            >
 
-    <div>
-        <h2>Вход</h2>
-        <input id="loginEmail" type="email" placeholder="Email">
-        <input id="loginPassword" type="password" placeholder="Пароль">
-        <button onclick="login()">Войти</button>
-    </div>
+            <select id="sortWords" onchange="sortWordList()">
+                <option value="asc">А–Я</option>
+                <option value="desc">Я–А</option>
+            </select>
 
-    <p id="message"></p>
+            <ul id="wordList"></ul>
+        </section>
+        <section class="card">
+            <h2>Добавить слово</h2>
 
-    <div>
-        <h2>Мой словарь</h2>
-        <input id="searchWord" placeholder="Поиск слова..." oninput="searchWords()">
+            <div class="input-grid">
+                <input id="newWord" placeholder="Иностранное слово">
+                <input id="newTranslation" placeholder="Перевод на русский">
+                <input id="newDescription" placeholder="Пояснение (необязательно)">
 
-        <select id="sortWords" onchange="sortWordList()">
-            <option value="asc">А–Я</option>
-            <option value="desc">Я–А</option>
-        </select>
+                <select id="wordLanguage">
+                    <option value="1">Английский</option>
+                    <option value="2">Немецкий</option>
+                    <option value="3">Русский</option>
+                </select>
 
-        <ul id="wordList"></ul>
-    </div>
+                <select id="wordCategory">
+                    <option value="1">Еда</option>
+                    <option value="2">Путешествия</option>
+                    <option value="3">Учёба</option>
+                </select>
+            </div>
 
-    <div>
-        <h2>Добавить слово</h2>
+            <button type="button" onclick="addWord()">Добавить слово</button>
+        </section>
+        <section class="card">
+            <h2>Повторение слов</h2>
+            <p>Слова, которые пора повторить</p>
 
-        <input id="newWord" placeholder="Новое слово">
+            <ul id="dueWordList"></ul>
+            <p id="repeatMessage"></p>
 
-        <select id="wordLanguage">
-            <option value="1">Английский</option>
-            <option value="2">Немецкий</option>
-            <option value="3">Русский</option>
-        </select>
+            <button type="button" onclick="loadDueWords()">
+                Обновить повторение
+            </button>
+        </section>
+        <section class="card">
+            <h2>Premium-подписка</h2>
+            <p>Открой дополнительные возможности обучения.</p>
 
-        <select id="wordCategory">
-            <option value="1">Еда</option>
-            <option value="2">Путешествия</option>
-            <option value="3">Учёба</option>
-        </select>
+            <div class="plans-grid">
+                <div class="plan">
+                    <h3>30 дней</h3>
+                    <p class="price">199 ₽</p>
+                    <button type="button" onclick="addPlanToCart(1)">
+                        Добавить в корзину
+                    </button>
+                </div>
 
-        <button onclick="addWord()">Добавить</button>
-    </div>
+                <div class="plan">
+                    <h3>90 дней</h3>
+                    <p class="price">499 ₽</p>
+                    <button type="button" onclick="addPlanToCart(2)">
+                        Добавить в корзину
+                    </button>
+                </div>
+            </div>
+        </section>
 
-    <div>
-        <h2>Premium-подписка</h2>
+        <section class="card">
+            <h2>Корзина покупок</h2>
 
-        <h3>На 30 дней — 199 ₽</h3>
-        <button onclick="addPlanToCart(1)">Добавить в корзину</button>
+            <ul id="cartList"></ul>
+            <p id="cartTotal">Итого: 0 ₽</p>
 
-        <h3>На 90 дней — 499 ₽</h3>
-        <button onclick="addPlanToCart(2)">Добавить в корзину</button>
-    </div>
+            <button type="button" onclick="checkout()">
+                Оформить заказ
+            </button>
+        </section>
+        <section class="card">
+            <h2>Моя подписка</h2>
+            <p id="subscriptionInfo">
+                Войдите в аккаунт, чтобы увидеть подписку.
+            </p>
+        </section>
 
-    <div>
-        <h2>Корзина покупок</h2>
-        <ul id="cartList"></ul>
-        <p id="cartTotal">Итого: 0 ₽</p>
-        <button onclick="checkout()">Оформить заказ</button>
-    </div>
+        <section class="card">
+            <h2>Статистика Premium</h2>
+
+            <p id="premiumStats">
+                Войдите в аккаунт Premium, чтобы увидеть статистику.
+            </p>
+
+            <button type="button" onclick="loadPremiumStats()">
+                Обновить статистику
+            </button>
+        </section>
+
+        <section class="card" id="adminPanel" style="display: none;">
+            <h2>Панель администратора</h2>
+
+            <button type="button" onclick="loadAdminUsers()">
+                Загрузить пользователей
+            </button>
+
+            <p id="adminMessage"></p>
+            <ul id="adminUsersList"></ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>MiraLingo — учи слова, запоминай, развивайся.</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
